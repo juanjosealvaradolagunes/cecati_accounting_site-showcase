@@ -1,0 +1,40 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><title>Pruebas de recorrido</title>
+<output id="resultado">Pendiente</output><iframe title="Catálogo en prueba" src="/"></iframe>
+<script>
+const frame = document.querySelector("iframe");
+function comprobar(condicion, mensaje) { if (!condicion) throw new Error(mensaje); }
+const lista = [];
+frame.addEventListener("load", () => {
+    try {
+        const doc = frame.contentDocument;
+        const click = selector => doc.querySelector(selector).click();
+        const verificar = (nombre, condicion) => { comprobar(condicion, nombre); lista.push(nombre); };
+        if (frame.dataset.recarga) {
+            verificar("preferencia conservada al recargar", doc.body.classList.contains("a11y-dark"));
+            document.querySelector("output").textContent = "OK " + lista.length + " · " + lista.join(", ");
+            return;
+        }
+        verificar("catálogo con cuatro fichas", doc.querySelectorAll("#catalogo article").length === 4);
+        click(".nav-drop-btn");
+        verificar("menú desplegable", doc.querySelector(".nav-drop-btn").getAttribute("aria-expanded") === "true");
+        doc.dispatchEvent(new KeyboardEvent("keydown", {key:"Escape", bubbles:true}));
+        verificar("cierre con Escape", !doc.querySelector(".nav-drop.open"));
+        click('[data-action="start"]');
+        verificar("foco en la pregunta", doc.activeElement.matches(".quiz-question"));
+        for (const n of [1, 0, 1]) click('[data-opt="' + n + '"]');
+        verificar("resultado por mayoría", doc.querySelector("#quiz-card h3").textContent === "Paisajes sonoros");
+        verificar("explicación de mayoría", doc.querySelector("#quiz-card p").textContent.includes("2 de tus preferencias"));
+        click('[data-action="restart"]');
+        for (const n of [1, 0, 2]) click('[data-opt="' + n + '"]');
+        verificar("reinicio y desempate", doc.querySelector("#quiz-card h3").textContent === "Estudio del color");
+        click(".a11y-fab"); click('[data-a11y="font-inc"]');
+        verificar("aumento del texto", doc.documentElement.style.fontSize === "110%");
+        click('[data-a11y="contrast"]');
+        verificar("contraste", doc.body.classList.contains("a11y-contrast"));
+        click('[data-a11y="reset"]'); click('[data-a11y="dark"]');
+        verificar("restablecer y alternar tema", !doc.body.classList.contains("a11y-contrast") && doc.body.classList.contains("a11y-dark"));
+        frame.dataset.recarga = "1";
+        frame.contentWindow.location.reload();
+    } catch (err) { document.querySelector("output").textContent = "FALLO " + err.message; }
+});
+</script></html>
