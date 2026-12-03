@@ -1,0 +1,137 @@
+/* Derivado del sitio de CECATI 106. Atribución en AVISOS.md. */
+/* ---------- Widget ---------- */
+#a11y-widget {
+    position: fixed;
+    left: 22px;
+    bottom: 25px;
+    z-index: 1200;
+    font-family: system-ui, sans-serif;
+}
+
+.a11y-fab {
+    width: 56px;
+    height: 56px;
+    padding: 0;
+    border-radius: 50%;
+    border: 2px solid #ffffff;
+    background: #15557b;
+    color: #ffffff;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.32);
+    transition: transform 0.25s, box-shadow 0.25s;
+}
+
+.a11y-fab:hover {
+    transform: scale(1.08);
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.4);
+}
+
+.a11y-fab i {
+    font-size: 26px;
+}
+
+.a11y-panel {
+    position: absolute;
+    bottom: 70px;
+    left: 0;
+    width: 252px;
+    background: #ffffff;
+    color: #1f2937;
+    border-radius: 14px;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
+    padding: 16px;
+    border: 1px solid #e5e7eb;
+}
+
+.a11y-panel[hidden] {
+    display: none;
+}
+
+.a11y-panel-head {
+    font-weight: 700;
+    color: #15557b;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 1rem;
+}
+
+.a11y-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #1f2937;
+}
+
+.a11y-font-btns {
+    display: flex;
+    gap: 6px;
+}
+
+.a11y-font-btns button {
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+    border: 1px solid #cbd5e1;
+    background: #f8fafc;
+
+    font-weight: 800;
+    color: #15557b;
+    font-family: inherit;
+    transition: all 0.2s;
+}
+
+.a11y-font-btns button:hover {
+    background: #15557b;
+    color: #ffffff;
+}
+
+.a11y-toggle,
+.a11y-reset {
+    width: 100%;
+    text-align: left;
+    padding: 11px 14px;
+    border-radius: 10px;
+    border: 1px solid #e5e7eb;
+    background: #f8fafc;
+
+    font-family: inherit;
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: #1f2937;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 8px;
+    transition: all 0.2s;
+}
+
+.a11y-toggle:hover,
+.a11y-reset:hover {
+    background: #eef2f7;
+}
+
+.a11y-toggle[aria-pressed="true"] {
+    background: #15557b;
+    color: #ffffff;
+    border-color: #15557b;
+}
+
+.a11y-reset {
+    color: #b91c1c;
+    margin-bottom: 0;
+    justify-content: center;
+}
+
+@media (max-width: 600px) {
+    #a11y-widget { left: 16px; bottom: 18px; }
+    .a11y-fab { width: 50px; height: 50px; }
+    .a11y-fab i { font-size: 22px; }
+}
