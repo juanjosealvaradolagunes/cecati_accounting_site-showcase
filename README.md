@@ -57,6 +57,6 @@ A reduced version of an educational website, retaining its original menu, access
 
 ## Autor y licencia
 
-Juan Jose Alvarado Lagunes · [Portafolio](https://universotjsx.com) · [GitHub](https://github.com/juanjosealvaradolagunes) · LinkedIn: `[URL_LINKEDIN]`.
+Juan Jose Alvarado Lagunes · [Portafolio](https://universotjsx.com) · [GitHub](https://github.com/juanjosealvaradolagunes) · [LinkedIn](https://www.linkedin.com/in/juan-jose-alvarado-lagunes-16b56729b).
 
 Todos los derechos reservados. Los componentes derivados conservan la atribución institucional. [Licencia](LICENSE) · [Avisos](AVISOS.md).
